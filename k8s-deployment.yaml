@@ -26,7 +26,10 @@ spec:
             - name: DB_USER
               value: "udb1"
             - name: DB_PASSWORD
-              value: "Aa@123"
+              valueFrom:
+                secretKeyRef:
+                  name: demo-app-secrets
+                  key: DB_PASSWORD
             - name: DB_NAME
               value: "db1"
             - name: REDIS_HOST
@@ -34,7 +37,10 @@ spec:
             - name: REDIS_PORT
               value: "6379"
             - name: REDIS_PASSWORD
-              value: "Aa@123"
+              valueFrom:
+                secretKeyRef:
+                  name: demo-app-secrets
+                  key: REDIS_PASSWORD
           readinessProbe:
             httpGet:
               path: /health
