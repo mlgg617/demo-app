@@ -3,7 +3,7 @@ pipeline {
 
     environment {
         DOCKERHUB_CREDENTIALS = credentials('dockerhub-creds')
-        IMAGE_NAME = 'DOCKERHUB_USERNAME/demo-app'
+        IMAGE_NAME = 'mlgg617/demo-app'
         IMAGE_TAG = "${env.BUILD_NUMBER}"
     }
 
@@ -11,7 +11,7 @@ pipeline {
 
         stage('Checkout code') {
             steps {
-                git branch: 'main', url: 'https://github.com/your-username/demo-app.git'
+                git branch: 'main', url: 'https://github.com/mlgg617/demo-app.git'
             }
         }
 
