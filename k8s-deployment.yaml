@@ -73,13 +73,15 @@ kind: Ingress
 metadata:
   name: demo-app-ingress
   namespace: default
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
 spec:
   ingressClassName: nginx
   rules:
     - http:
         paths:
-          - path: /demo
-            pathType: Prefix
+          - path: /demo(/|$)(.*)
+            pathType: ImplementationSpecific
             backend:
               service:
                 name: demo-app-svc
